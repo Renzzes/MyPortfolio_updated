@@ -1,74 +1,102 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { Calendar, MapPin, ExternalLink, ChevronDown } from 'lucide-react';
+import { Calendar, ExternalLink, ChevronDown } from 'lucide-react';
 import { getSkillIcon } from '../utils/icons';
-
-import psLogo from '../../assets/PS_logo_grey.webp';
-import capitaLogo from '../../assets/capita_logo.jpeg';
-import cnLogo from '../../assets/capitalnumbers_logo.jpeg';
-import asortLogo from '../../assets/1768389997397.jpeg';
 
 const experiences = [
   {
     id: 1,
-    role: "Senior Experience Engineer",
-    company: "Publicis Sapient",
-    companyUrl: "https://en.wikipedia.org/wiki/Publicis_Sapient",
-    date: "Aug 2023 - Present",
-    location: "Remote / Gurugram, India",
+    role: "IT Support / System Support",
+    company: "ACE Medical Center - Cebu",
+    companyUrl: "",
+    date: "2026 - Present",
+    location: "Cebu, Philippines",
     current: true,
-    logo: psLogo,
+    logo: "/myimages/ACE_logo.png",
+    overview: "Delivered technical support for hospital IT systems, including BizBox Hospital Information System, ensuring high availability and uninterrupted daily operations.",
     description: [
-      "Spearheading the development of enterprise-grade web and mobile applications for global clients.",
-      "Architecting scalable frontend solutions using Next.js and React Native, ensuring high performance and accessibility.",
-      "Mentoring junior engineers and driving best practices in code quality, AI integration, and modern UI/UX."
+      "Diagnosed and resolved hardware, software, and network issues, minimizing downtime across departments",
+      "Administered and monitored LAN and wireless infrastructure to maintain stable connectivity",
+      "Installed, configured, and maintained workstations, printers, peripherals, and IT-integrated medical devices",
+      "Performed system backups, recovery procedures, and basic security management for critical medical and administrative data",
+      "Provided on-site and remote support (phone/email), ensuring timely issue resolution",
+      "Collaborated with IT teams to maintain system performance and infrastructure reliability",
+      "Documented incidents, resolutions, and maintenance activities for tracking and continuous improvement",
+      "Executed routine software updates and preventive maintenance across systems and devices"
     ],
-    skills: ["Next.js", "React Native", "Node.js", "TypeScript", "AI Integration"]
+    skills: ["IT Support", "Networking", "Hardware", "BizBox HIS", "System Administration"]
   },
   {
     id: 2,
-    role: "Software Consultant",
-    company: "Capita",
-    companyUrl: "https://en.wikipedia.org/wiki/Capita",
-    date: "Apr 2022 - Feb 2023",
-    location: "Remote / Pune, India",
+    role: "Commission Engineer",
+    company: "Insystic Corporation",
+    companyUrl: "",
+    date: "2025",
+    location: "Tarlac, North Luzon, Philippines",
     current: false,
-    logo: capitaLogo,
+    logo: "/myimages/insystic.png",
+    overview: "Landed my First Job in Telco as a Commission Engineer at Insystic Corporation.",
     description: [
-      "Consulted on complex software architecture, delivering robust frontend solutions and optimizing web application performance.",
-      "Streamlined development workflows and implemented scalable UI components using React.js and modern JavaScript ecosystems."
+      "Commissioning, integration, installation, and configuration of telecom equipment",
+      "Maintenance, troubleshooting, upgrades, and optimization to ensure performance and capacity",
+      "Site surveys, audits, acceptance testing, and performance validation",
+      "Documentation and reporting",
+      "Compliance with health, safety, and quality standards in field operations",
+      "Coordination with RF, Transmission, Core, NOC, vendors, and support for field engineers/subcontractors",
+      "Ensuring timely project delivery per schedules and client requirements"
     ],
-    skills: ["React.js", "JavaScript", "Architecture", "Performance Optimization"]
+    skills: ["Telecom", "Commissioning", "Integration", "Networking", "Documentation"]
   },
   {
     id: 3,
-    role: "Software Engineer",
-    company: "Capital Numbers",
-    companyUrl: "https://www.capitalnumbers.com/",
-    date: "Aug 2020 - Apr 2022",
-    location: "Remote / Kolkata, India",
+    role: "Computer Engineering Student",
+    company: "Cebu Institute of Technology - University",
+    companyUrl: "https://www.cit.edu/",
+    date: "2024",
+    location: "Cebu, Philippines",
     current: false,
-    logo: cnLogo,
+    logo: "/myimages/Cebu_Institute_of_Technology_University_logo.png",
+    overview: "Started my Computer Engineering journey at Cebu Institute of Technology – University, discovering my passion for both hardware and software.",
     description: [
-      "Engineered full-stack web applications from the ground up, focusing on responsive design and seamless user experiences.",
-      "Collaborated closely with international clients to translate business requirements into scalable, high-quality technical solutions."
+      "Built foundation in computer hardware",
+      "Learned programming fundamentals",
+      "Explored system architecture",
+      "Developed problem-solving skills",
+      "Joined tech-focused student organizations"
     ],
-    skills: ["React.js", "Node.js", "Full Stack Development", "API Design"]
+    skills: ["Computer Hardware", "Programming", "System Architecture", "Problem Solving"]
   },
   {
     id: 4,
-    role: "SDE 1",
-    company: "Asort.com",
-    companyUrl: "https://asort.com/",
-    date: "Dec 2019 - Aug 2020",
-    location: "Gurugram, Haryana, India",
+    role: "IT Intern",
+    company: "Radisson Blu Hotel Cebu",
+    companyUrl: "",
+    date: "2023",
+    location: "Cebu, Philippines",
     current: false,
-    logo: asortLogo,
+    logo: "/myimages/radisson.png",
+    overview: "Gained hands-on experience in IT support and system maintenance during a 2-month internship at a prestigious international hotel chain.",
     description: [
-      "Played a key role in building a high-traffic Fashion E-commerce platform using the MERN stack.",
-      "Developed secure REST APIs and dynamic React.js interfaces to enhance the shopping experience and streamline checkout flows."
+      "Provided technical support for hotel management systems",
+      "Maintained and troubleshot network infrastructure",
+      "Assisted in hardware and software installations",
+      "Documented technical procedures and solutions",
+      "Collaborated with various departments for IT needs"
     ],
-    skills: ["React.js", "Node.js", "MongoDB", "REST APIs", "E-commerce"]
+    skills: ["IT Support", "Networking", "Hardware", "Documentation"]
+  },
+  {
+    id: 5,
+    role: "Hello World 👋",
+    company: "Wrote my first line of code",
+    companyUrl: "",
+    date: "2021",
+    location: "",
+    current: false,
+    logo: "/myimages/wrote-my-first-line-of-code.jpg",
+    overview: "",
+    description: [],
+    skills: []
   }
 ];
 
@@ -161,10 +189,12 @@ export default function Experience() {
                       <Calendar className="w-3 h-3" />
                       <span>{exp.date}</span>
                     </div>
-                    <div className="flex items-center gap-1.5 text-slate-600 dark:text-slate-400">
-                      📍
-                      <span>{exp.location}</span>
-                    </div>
+                    {exp.location && (
+                      <div className="flex items-center gap-1.5 text-slate-600 dark:text-slate-400">
+                        📍
+                        <span>{exp.location}</span>
+                      </div>
+                    )}
                   </div>
                   <motion.div 
                     animate={{ rotate: expandedId === exp.id ? 180 : 0 }}
@@ -186,22 +216,31 @@ export default function Experience() {
                     className="overflow-hidden"
                   >
                     <div className="mt-3 sm:ml-14 pt-1">
-                      <ul className="space-y-1.5 text-xs text-slate-600 dark:text-slate-400 list-disc list-outside ml-4 mb-3">
-                        {exp.description.map((desc, i) => (
-                          <li key={i} className="leading-relaxed">{desc}</li>
-                        ))}
-                      </ul>
-                      <div className="flex flex-wrap gap-1.5">
-                        {exp.skills.map((skill, i) => {
-                          const Icon = getSkillIcon(skill);
-                          return (
-                            <span key={i} className="flex items-center gap-1 px-2 py-0.5 text-[9px] font-mono rounded-md bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-slate-700/50">
-                              <Icon className="w-3 h-3" strokeWidth={1.2} />
-                              {skill}
-                            </span>
-                          );
-                        })}
-                      </div>
+                      {exp.overview && (
+                        <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed mb-2">
+                          {exp.overview}
+                        </p>
+                      )}
+                      {exp.description.length > 0 && (
+                        <ul className="space-y-1.5 text-xs text-slate-600 dark:text-slate-400 list-disc list-outside ml-4 mb-3">
+                          {exp.description.map((desc, i) => (
+                            <li key={i} className="leading-relaxed">{desc}</li>
+                          ))}
+                        </ul>
+                      )}
+                      {exp.skills.length > 0 && (
+                        <div className="flex flex-wrap gap-1.5">
+                          {exp.skills.map((skill, i) => {
+                            const Icon = getSkillIcon(skill);
+                            return (
+                              <span key={i} className="flex items-center gap-1 px-2 py-0.5 text-[9px] font-mono rounded-md bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-slate-700/50">
+                                <Icon size={12} />
+                                {skill}
+                              </span>
+                            );
+                          })}
+                        </div>
+                      )}
                     </div>
                   </motion.div>
                 )}

@@ -1,81 +1,115 @@
 import { motion } from 'motion/react';
-import { 
-  TbBrandNodejs, TbBrandTypescript, TbBrandJavascript, TbBrandTailwind, 
-  TbBrandReact, TbDatabase, TbBrandNextjs, TbApi, TbBrandAngular, 
-  TbBrandReactNative, TbBrain
-} from 'react-icons/tb';
-
-const techStack = [
-  { name: "React.js", icon: TbBrandReact, color: "text-[#61DAFB]" },
-  { name: "React Native", icon: TbBrandReactNative, color: "text-[#61DAFB]" },
-  { name: "AI Integration", icon: TbBrain, color: "text-purple-500" },
-  { name: "Node.js", icon: TbBrandNodejs, color: "text-[#339933]" },
-  { name: "TypeScript", icon: TbBrandTypescript, color: "text-[#3178C6]" },
-  { name: "JavaScript", icon: TbBrandJavascript, color: "text-[#F7DF1E]" },
-  { name: "Angular", icon: TbBrandAngular, color: "text-[#DD0031]" },
-  { name: "MongoDB", icon: TbDatabase, color: "text-[#47A248]" },
-  { name: "PostgreSQL", icon: TbDatabase, color: "text-[#4169E1]" },
-  { name: "Next.js", icon: TbBrandNextjs, color: "text-slate-900 dark:text-white" },
-  { name: "Redux", icon: TbApi, color: "text-[#764ABC]" },
-  { name: "TailwindCSS", icon: TbBrandTailwind, color: "text-[#06B6D4]" }
-];
+import { BadgeCheck, Mail, MapPin, BookOpen, Calendar } from 'lucide-react';
+import { FaFacebookF, FaGoogle, FaTiktok, FaViber, FaLinkedinIn } from 'react-icons/fa6';
 
 export default function Hero() {
   return (
-    <div className="space-y-4 pt-6 pb-4">
+    <div className="space-y-5 pt-6 pb-4">
       <motion.div 
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5 }}
+        className="rounded-2xl border border-slate-200/70 dark:border-slate-800/70 bg-slate-50/70 dark:bg-slate-900/40 backdrop-blur-sm p-4 sm:p-5"
       >
-        <h1 className="text-3xl md:text-4xl font-medium leading-tight tracking-tight text-slate-900 dark:text-slate-50">
-          <span className="font-dancing-script font-bold text-blue-600 dark:text-blue-400">Intelligent</span> engineering <br className="hidden md:block" />
-          <span className="font-dancing-script font-bold text-emerald-600 dark:text-emerald-400">Seamless</span> Mobile experiences <br className="hidden md:block" />
-         and Web Solutions that <span className="font-dancing-script font-bold text-amber-600 dark:text-amber-400">Scale</span>
-        </h1>
-      </motion.div>
+        <div className="flex flex-col sm:flex-row gap-4 sm:gap-5">
+          <div className="shrink-0 mx-auto sm:mx-0">
+            <div className="group relative w-32 h-32 sm:w-40 sm:h-40 rounded-xl overflow-hidden">
+              <img
+                src="/myimages/image1.jpg"
+                alt="CEJ image one"
+                className="absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-500 opacity-100 group-hover:opacity-0"
+              />
+              <img
+                src="/myimages/profile.jpg"
+                alt="CEJ profile"
+                className="absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-500 opacity-0 group-hover:opacity-100"
+              />
+            </div>
+            <div className="mt-2.5 flex items-center justify-center sm:justify-start gap-1.5">
+              <a
+                href="https://www.facebook.com/clarence.bersamora/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Facebook"
+                className="p-1.5 rounded-md border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+              >
+                <FaFacebookF className="w-3.5 h-3.5" />
+              </a>
+              <a
+                href="mailto:clarenceemmanueljamora@gmail.com"
+                aria-label="Gmail"
+                className="p-1.5 rounded-md border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+              >
+                <FaGoogle className="w-3.5 h-3.5" />
+              </a>
+              <a
+                href="#"
+                aria-label="TikTok"
+                className="p-1.5 rounded-md border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+              >
+                <FaTiktok className="w-3.5 h-3.5" />
+              </a>
+              <a
+                href="viber://chat?number=%2B639624816474"
+                aria-label="Viber"
+                className="p-1.5 rounded-md border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+              >
+                <FaViber className="w-3.5 h-3.5" />
+              </a>
+              <a
+                href="#"
+                aria-label="LinkedIn"
+                className="p-1.5 rounded-md border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+              >
+                <FaLinkedinIn className="w-3.5 h-3.5" />
+              </a>
+            </div>
+          </div>
 
-      <motion.div 
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5, delay: 0.1 }}
-      >
-        <p className="text-sm sm:text-base leading-relaxed text-slate-600 dark:text-slate-400 max-w-2xl">
-          I’m a Senior Software Engineer focused on React, React Native and Full‑stack development. I design and build high‑performance web and mobile applications, integrating AI to create smart, scalable, and user‑centric digital products.
-        </p>
-      </motion.div>
+          <div className="flex-1 min-w-0">
+            <div className="flex items-center gap-1.5">
+              <h1 className="text-xl sm:text-2xl font-semibold tracking-tight text-slate-900 dark:text-slate-50">
+                CEJ
+              </h1>
+              <BadgeCheck className="w-4 h-4 text-blue-500" />
+            </div>
+            <p className="mt-1 text-xs sm:text-sm text-slate-600 dark:text-slate-400 flex items-center gap-1.5">
+              <MapPin className="w-3.5 h-3.5" />
+              Cebu, Philippines
+            </p>
 
-      <motion.div 
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5, delay: 0.2 }}
-        className="w-full overflow-hidden relative pt-4"
-      >
-        <div className="absolute left-0 top-0 bottom-0 w-20 bg-gradient-to-r from-white to-transparent dark:from-slate-950 z-10 pointer-events-none"></div>
-        <div className="absolute right-0 top-0 bottom-0 w-20 bg-gradient-to-l from-white to-transparent dark:from-slate-950 z-10 pointer-events-none"></div>
-        
-        <style>{`
-          @keyframes slide-marquee {
-            from { transform: translateX(0%); }
-            to { transform: translateX(-50%); }
-          }
-          .animate-slide-marquee {
-            animation: slide-marquee 20s linear infinite;
-          }
-          .group:hover .animate-slide-marquee {
-            animation-play-state: paused !important;
-          }
-        `}</style>
-        <div className="flex overflow-hidden group">
-          <div 
-            className="flex gap-3 items-center py-2 whitespace-nowrap animate-slide-marquee"
-          >
-            {[...techStack, ...techStack].map((tech, i) => (
-              <div key={i} className="flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/50 text-slate-700 dark:text-slate-300 shadow-sm hover:scale-105 transition-transform cursor-default">
-                <tech.icon className={`w-3.5 h-3.5 ${tech.color}`} strokeWidth={1.2} />
-                <span className="font-medium text-[11px] font-mono">{tech.name}</span>
-              </div>
-            ))}
+            <p className="mt-3 text-sm sm:text-base text-slate-800 dark:text-slate-200 font-medium">
+              IT Support Engineer | Web Developer
+            </p>
+
+            <div className="mt-3 grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <a
+                href="tel:09624816474"
+                className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900 hover:bg-slate-800 dark:hover:bg-slate-200 transition-colors"
+              >
+                <Calendar className="w-3.5 h-3.5" />
+                Schedule a Call
+              </a>
+              <a
+                href="mailto:clarenceemmanueljamora@gmail.com"
+                className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+              >
+                <Mail className="w-3.5 h-3.5" />
+                Send Email
+              </a>
+              <a
+                href="#blogs"
+                className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+              >
+                <BookOpen className="w-3.5 h-3.5" />
+                Read my blog
+              </a>
+            </div>
+
+            <p className="mt-4 text-sm sm:text-base leading-relaxed text-slate-600 dark:text-slate-400">
+              I am an IT Support professional and Web Developer with hands-on experience in hospital IT systems, infrastructure troubleshooting, and day-to-day technical operations. I focus on keeping systems reliable, networks stable, and business operations running smoothly through practical support and continuous improvement.
+            </p>
+
           </div>
         </div>
       </motion.div>
