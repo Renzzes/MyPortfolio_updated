@@ -1,132 +1,186 @@
-import { useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { motion } from 'motion/react';
-import { Calendar, Clock, ArrowRight } from 'lucide-react';
+import { ChevronLeft, ChevronRight, ExternalLink } from 'lucide-react';
 
-const blogs = [
+const AUTO_SCROLL_MS = 4500;
+
+const certifications = [
   {
     id: 0,
-    title: "Understanding Big O Notation for Frontend Developers",
-    excerpt: "Learn Big O notation essentials with simple explanations and real JavaScript examples. Understand constant, linear, and quadratic time complexities to write more efficient frontend code and ace technical interviews.",
-    date: "Jan 23, 2025",
-    readTime: "4 min read",
-    link: "https://dev.to/roshankrsoni/understanding-big-o-notation-for-frontend-developers-2pdc"
+    title: 'Introduction to Secure Networking',
+    image: '/Certs/Introduction-to-Secure-Networking.jfif',
   },
   {
     id: 1,
-    title: "A Quick way to open anything on the Web",
-    excerpt: "A quick way to open common web tools is to type special .new URLs directly in your browser, such as repo.new for a new GitHub repository, docs.new for a new Google Doc, or react.new for a new...",
-    date: "Oct 8, 2020",
-    readTime: "1 min read",
-    link: "https://lymcode.hashnode.dev/a-quick-way-to-open-anything-on-the-web"
+    title: 'Technical Support Fundamentals',
+    image: '/Certs/Technical-Support-Fundamentals.jfif',
   },
   {
     id: 2,
-    title: "How do you check an object is a promise or not",
-    excerpt: "A promise in JavaScript can be detected by checking if the value has a callable then method, for example: value && typeof value.then === 'function' returns true for promises and false for non-promises...",
-    date: "Oct 4, 2020",
-    readTime: "2 min read",
-    link: "https://lymcode.hashnode.dev/how-do-you-check-an-object-is-a-promise-or-not"
+    title: 'Setting Up Computer Servers',
+    image: '/Certs/Setting-up-Computer-Servers.png',
   },
   {
     id: 3,
-    title: "Render any JSON data in tree view",
-    excerpt: "You can render any JSON data as a collapsible tree view in the browser by using the lightweight renderjson library, which converts a JavaScript object into an interactive, expandable HTML structure with customizable styling via CSS...",
-    date: "Oct 11, 2020",
-    readTime: "2 min read",
-    link: "https://lymcode.hashnode.dev/render-any-json-data-in-tree-view"
-  }
+    title: 'Maintaining Computer Systems and Networks',
+    image: '/Certs/Maintaining-Computer-Systems-and-Networks.png',
+  },
+  {
+    id: 4,
+    title: 'Java (Basic)',
+    image: '/Certs/Java-Basics.png',
+  },
+  {
+    id: 5,
+    title: 'Introduction to Cybersecurity',
+    image: '/Certs/Introduction-to-Cybersecurity.jfif',
+  },
+  {
+    id: 6,
+    title: 'Introduction to Computers',
+    image: '/Certs/Introduction-to-Computers.jfif',
+  },
 ];
 
-export default function Blogs() {
-  const [showAll, setShowAll] = useState(false);
-  const displayedBlogs = showAll ? blogs : blogs.slice(0, 3);
+export function CertificationsPanel() {
+  const scrollerRef = useRef<HTMLDivElement>(null);
+  const [canPrev, setCanPrev] = useState(false);
+  const [canNext, setCanNext] = useState(true);
+  const [autoKey, setAutoKey] = useState(0);
+
+  const updateScrollState = useCallback(() => {
+    const el = scrollerRef.current;
+    if (!el) return;
+    const { scrollLeft, scrollWidth, clientWidth } = el;
+    setCanPrev(scrollLeft > 2);
+    setCanNext(scrollLeft < scrollWidth - clientWidth - 2);
+  }, []);
+
+  useEffect(() => {
+    const el = scrollerRef.current;
+    if (!el) return;
+    updateScrollState();
+    el.addEventListener('scroll', updateScrollState, { passive: true });
+    const ro = new ResizeObserver(updateScrollState);
+    ro.observe(el);
+    return () => {
+      el.removeEventListener('scroll', updateScrollState);
+      ro.disconnect();
+    };
+  }, [updateScrollState]);
+
+  useEffect(() => {
+    const el = scrollerRef.current;
+    if (!el) return;
+
+    const tick = () => {
+      const { scrollLeft, scrollWidth, clientWidth } = el;
+      const max = scrollWidth - clientWidth - 2;
+      const step = Math.max(160, Math.floor(clientWidth * 0.42));
+      if (scrollLeft >= max - 1) {
+        el.scrollTo({ left: 0, behavior: 'smooth' });
+      } else {
+        el.scrollBy({ left: step, behavior: 'smooth' });
+      }
+    };
+
+    const id = window.setInterval(tick, AUTO_SCROLL_MS);
+    return () => clearInterval(id);
+  }, [autoKey]);
+
+  const scrollByDir = (dir: -1 | 1) => {
+    const el = scrollerRef.current;
+    if (!el) return;
+    const step = Math.max(200, el.clientWidth * 0.55);
+    el.scrollBy({ left: dir * step, behavior: 'smooth' });
+    setAutoKey((k) => k + 1);
+  };
 
   return (
-    <section id="blogs" className="w-full py-8">
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
-        <div className="space-y-2 pl-4">
-          <motion.h2 
+    <>
+      <div className="flex flex-col gap-3 mb-5">
+        <div className="space-y-2 pl-1 sm:pl-2">
+          <motion.h2
             initial={{ opacity: 0, x: -20 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             className="text-xl md:text-2xl font-medium tracking-tight text-slate-900 dark:text-slate-50"
           >
-            Latest <span className="font-dancing-script font-bold text-violet-500">Writings</span>.
+            Recent <span className="font-dancing-script font-bold text-violet-500">Certifications</span>.
           </motion.h2>
-          <motion.p 
+          <motion.p
             initial={{ opacity: 0, x: -20 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.1 }}
             className="text-xs text-slate-500 dark:text-slate-400 font-mono"
           >
-            Thoughts on development, design, and entrepreneurship.
+            Training and credentials in IT support, networking, security, and software development.
           </motion.p>
         </div>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 md:gap-4">
-        {displayedBlogs.map((blog, index) => (
-          <motion.a 
-            key={blog.id}
-            href={blog.link}
-            aria-label={`Read article: ${blog.title}`}
-            target="_blank" 
-            rel="noopener noreferrer" 
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: index * 0.1 }}
-            className="group relative flex flex-col h-full bg-white dark:bg-slate-900/40 rounded-2xl overflow-hidden hover:shadow-xl shadow-sm dark:shadow-none transition-all duration-300 ease-in-out border border-slate-200 dark:border-slate-800"
-          >
-            <div className="absolute inset-0 opacity-30 dark:opacity-10 pointer-events-none bg-[radial-gradient(#e2e8f0_1px,transparent_1px)] dark:bg-[radial-gradient(#334155_1px,transparent_1px)] [background-size:16px_16px]"></div>
-            
-            <div className="relative flex flex-col grow py-4 px-4 transition-all duration-300 ease-in-out z-10">
-              <h3 className="text-base font-semibold text-slate-800 dark:text-slate-100 transition-colors group-hover:text-blue-600 dark:group-hover:text-blue-400 line-clamp-2 mb-3 leading-snug">
-                {blog.title}
-              </h3>
-              
-              <p className="text-xs tracking-wide text-slate-600 dark:text-slate-400 line-clamp-3 mb-6 grow leading-relaxed">
-                {blog.excerpt}
-              </p>
-              
-              <div className="mt-auto space-y-4">
-                <div className="flex flex-wrap gap-2">
-                  <div className="flex items-center gap-1 px-2 py-0.5 text-[9px] uppercase tracking-wider font-mono rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400">
-                    <Calendar className="w-3 h-3" />
-                    <time>{blog.date}</time>
-                  </div>
-                  <div className="flex items-center gap-1 px-2 py-0.5 text-[9px] uppercase tracking-wider font-mono rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400">
-                    <Clock className="w-3 h-3" />
-                    <span>{blog.readTime}</span>
-                  </div>
-                </div>
-                
-                <div className="flex items-center gap-1.5 text-xs font-medium text-slate-700 dark:text-slate-300 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
-                  Read Article
-                  <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
-                </div>
-              </div>
-            </div>
-          </motion.a>
-        ))}
-      </div>
-      
-      {blogs.length > 3 && (
-        <motion.div 
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          className="flex justify-center mt-6"
+      <div className="relative isolate">
+        <div
+          ref={scrollerRef}
+          className="relative z-0 flex gap-3 overflow-x-auto scroll-smooth py-1 px-11 sm:px-12 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
-          <button 
-            onClick={() => setShowAll(!showAll)}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-medium border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-900 transition-colors cursor-pointer"
-          >
-            {showAll ? "Show Less" : "Read More Articles"}
-          </button>
-        </motion.div>
-      )}
-    </section>
+          {certifications.map((cert, index) => (
+            <motion.div
+              key={cert.id}
+              initial={{ opacity: 0, y: 8 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-40px' }}
+              transition={{ delay: Math.min(index * 0.04, 0.25) }}
+              className="shrink-0 w-[148px] sm:w-[164px]"
+            >
+              <a
+                href={cert.image}
+                aria-label={`View certificate: ${cert.title}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group block"
+              >
+                <div className="aspect-[4/3] overflow-hidden rounded-xl border border-slate-200/90 bg-slate-50 dark:border-slate-700 dark:bg-slate-800/40 transition-colors group-hover:border-violet-300 dark:group-hover:border-violet-600">
+                  <img
+                    src={cert.image}
+                    alt=""
+                    className="h-full w-full object-contain object-center p-1.5 transition-transform duration-300 group-hover:scale-[1.02]"
+                    loading={index < 4 ? 'eager' : 'lazy'}
+                    decoding="async"
+                  />
+                </div>
+                <p className="mt-2 text-[11px] sm:text-xs font-medium leading-snug text-slate-800 dark:text-slate-200 line-clamp-2 group-hover:text-violet-600 dark:group-hover:text-violet-400 transition-colors">
+                  {cert.title}
+                </p>
+                <span className="mt-1 inline-flex items-center gap-0.5 text-[10px] font-medium text-violet-600 dark:text-violet-400">
+                  Open
+                  <ExternalLink className="h-3 w-3" aria-hidden />
+                </span>
+              </a>
+            </motion.div>
+          ))}
+        </div>
+
+        <button
+          type="button"
+          aria-label="Scroll certifications left"
+          disabled={!canPrev}
+          onClick={() => scrollByDir(-1)}
+          className="pointer-events-auto absolute left-0 top-1/2 z-20 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-md border border-slate-200 bg-white text-slate-700 shadow-md ring-1 ring-black/5 transition-[opacity,box-shadow] hover:shadow-lg disabled:pointer-events-none disabled:opacity-30 dark:border-slate-600 dark:bg-slate-900 dark:text-slate-200 dark:ring-white/10 sm:h-10 sm:w-10"
+        >
+          <ChevronLeft className="h-5 w-5" strokeWidth={2} />
+        </button>
+        <button
+          type="button"
+          aria-label="Scroll certifications right"
+          disabled={!canNext}
+          onClick={() => scrollByDir(1)}
+          className="pointer-events-auto absolute right-0 top-1/2 z-20 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-md border border-slate-200 bg-white text-slate-700 shadow-md ring-1 ring-black/5 transition-[opacity,box-shadow] hover:shadow-lg disabled:pointer-events-none disabled:opacity-30 dark:border-slate-600 dark:bg-slate-900 dark:text-slate-200 dark:ring-white/10 sm:h-10 sm:w-10"
+        >
+          <ChevronRight className="h-5 w-5" strokeWidth={2} />
+        </button>
+      </div>
+    </>
   );
 }

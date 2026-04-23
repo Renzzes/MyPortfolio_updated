@@ -2,8 +2,8 @@ import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import Experience from './components/Experience';
 import Projects from './components/Projects';
-import Services from './components/Services';
-import Blogs from './components/Blogs';
+import CertificationsTestimonials from './components/CertificationsTestimonials';
+import Gallery from './components/Gallery';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import Chatbox from './components/Chatbox';
@@ -16,8 +16,8 @@ export default function App() {
         <Hero />
         <Experience />
         <Projects />
-        <Services />
-        <Blogs />
+        <CertificationsTestimonials />
+        <Gallery />
         <Contact />
       </main>
       <Footer />

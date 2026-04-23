@@ -1,5 +1,5 @@
 import { motion, AnimatePresence } from 'motion/react';
-import { Github, Twitter, Moon, Sun, Download, Menu, X } from 'lucide-react';
+import { Github, Moon, Sun, Download, Menu, X } from 'lucide-react';
 import { useState, useEffect } from 'react';
 
 const titles = [
@@ -9,7 +9,9 @@ const titles = [
   "Full Stack Developer"
 ];
 
-const navItems = ['Experience', 'Projects', 'Contact', 'Blogs'];
+const navItems = ['Experience', 'Projects', 'Certifications', 'Testimonials', 'Gallery', 'Contact'];
+
+const RESUME_URL = `${import.meta.env.BASE_URL}Docs/Resume-ClarenceJamora.pdf`;
 
 export default function Navbar() {
   const [titleIndex, setTitleIndex] = useState(0);
@@ -74,13 +76,10 @@ export default function Navbar() {
         </nav>
 
         <div className="flex items-center gap-1 sm:gap-3">
-          <a target="_blank" aria-label="Twitter Profile" className="cursor-pointer p-1.5 rounded-md hover:bg-slate-200 hover:text-slate-600 dark:hover:bg-slate-800 dark:hover:text-slate-300 transition-colors" href="https://x.com/roshankrsoni">
-            <Twitter className="w-4 h-4" />
-          </a>
-          <a target="_blank" aria-label="GitHub Profile" className="cursor-pointer p-1.5 rounded-md hover:bg-slate-200 hover:text-slate-600 dark:hover:bg-slate-800 dark:hover:text-slate-300 transition-colors" href="https://github.com/roshankrsoni">
+          <a target="_blank" rel="noopener noreferrer" aria-label="GitHub Profile" className="cursor-pointer p-1.5 rounded-md hover:bg-slate-200 hover:text-slate-600 dark:hover:bg-slate-800 dark:hover:text-slate-300 transition-colors" href="https://github.com/Renzzes">
             <Github className="w-3.5 h-3.5" />
           </a>
-          <a href="https://docs.google.com/document/d/185aAQjEHRLH5Ku7chZAARsR4zgf-CGqVy--xAiJxGpM/edit?usp=sharing" target="_blank" aria-label="Download Resume" className="group relative hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 rounded-full text-[11px] font-mono font-bold hover:bg-slate-800 dark:hover:bg-slate-200 transition-all shadow-md">
+          <a href={RESUME_URL} target="_blank" rel="noopener noreferrer" download="Resume-ClarenceJamora.pdf" aria-label="Download resume PDF" className="group relative hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 rounded-full text-[11px] font-mono font-bold hover:bg-slate-800 dark:hover:bg-slate-200 transition-all shadow-md">
             <span>Resume</span>
             <Download className="w-3 h-3 transition-transform duration-300 group-hover:translate-y-0.5" />
           </a>
@@ -130,8 +129,10 @@ export default function Navbar() {
               className="px-2 mt-2"
             >
               <a
-                href="https://docs.google.com/document/d/185aAQjEHRLH5Ku7chZAARsR4zgf-CGqVy--xAiJxGpM/edit?usp=sharing"
+                href={RESUME_URL}
                 target="_blank"
+                rel="noopener noreferrer"
+                download="Resume-ClarenceJamora.pdf"
                 onClick={() => setIsMenuOpen(false)}
                 className="flex flex-1 items-center justify-center gap-2 px-4 py-3 bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 rounded-xl text-sm font-mono font-bold shadow-md hover:scale-[1.02] active:scale-[0.98] transition-all"
               >

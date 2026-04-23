@@ -113,7 +113,7 @@ export default function Experience() {
           viewport={{ once: true }}
           className="text-xl md:text-2xl font-medium leading-tight tracking-tight text-slate-900 dark:text-slate-50"
         >
-          My <span className="font-dancing-script font-bold text-blue-500">Work</span> History.
+          My <span className="font-dancing-script font-bold text-blue-500">Career</span> History.
         </motion.h2>
         <motion.p 
           initial={{ opacity: 0, x: -20 }}
