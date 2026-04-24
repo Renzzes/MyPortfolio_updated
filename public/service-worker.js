@@ -1,5 +1,14 @@
-const CACHE_NAME = 'cej-portfolio-v2';
-const APP_SHELL = ['/', '/index.html', '/manifest.webmanifest', '/PWA-ICON.PNG'];
+const CACHE_NAME = 'cej-portfolio-v3';
+const APP_SHELL = [
+  '/',
+  '/index.html',
+  '/manifest.webmanifest',
+  '/PWA-ICON-16.png',
+  '/PWA-ICON-32.png',
+  '/PWA-ICON-180.png',
+  '/PWA-ICON-192.png',
+  '/PWA-ICON-512.png'
+];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
