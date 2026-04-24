@@ -1,11 +1,13 @@
-import { motion } from 'motion/react';
+import { useEffect, useState } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
 import type { ComponentType, SVGProps } from 'react';
-import { ExternalLink, Github } from 'lucide-react';
+import { ArrowLeft, ExternalLink, Github } from 'lucide-react';
 import { getSkillIcon } from '../utils/icons';
 
 type SvgIcon = ComponentType<SVGProps<SVGSVGElement>>;
 
 const aceImage = `${import.meta.env.BASE_URL}Projects/acemcc.PNG`;
+const portfolioImage = `${import.meta.env.BASE_URL}Projects/portfolio.PNG`;
 
 type Project = {
   id: number;
@@ -23,11 +25,22 @@ type Project = {
 const projects: Project[] = [
   {
     id: 1,
+    title: 'CEJ | Computer Engineer Portfolio',
+    subtitle: 'Interactive Personal Portfolio',
+    description:
+      'A modern, interactive personal portfolio for Clarence Emmanuel Jamora featuring career timeline, education, featured project work, certifications, testimonials, gallery, and contact — plus an AI-powered "Chat with Clarence" assistant for quick visitor Q&A.',
+    image: portfolioImage,
+    link: 'https://my-portfolio-updated-gold.vercel.app/',
+    tags: ['React', 'TypeScript/JavaScript', 'Vite', 'Tailwind CSS', 'Motion', 'Vercel', 'Groq API'],
+  },
+  {
+    id: 2,
     title: 'Ace Medical Center – Cebu',
     subtitle: 'Progressive Web App',
     description:
       'ACE Medical Center – Cebu is a full-featured hospital website: public pages (services, departments, find-a-doctor, HMOs, news, careers, corporate disclosure, contact), a patient portal entry (login/registration), and a protected admin area to manage content (services, doctors, news, careers, corporate docs, hero images, settings). It’s built as an installable PWA so visitors can add it to their home screen.',
     image: aceImage,
+    link: 'https://acemcctovercel.vercel.app/',
     tags: ['React', 'TypeScript', 'Vite', 'Tailwind', 'shadcn/ui', 'Express', 'PostgreSQL', 'PWA'],
   },
 ];
@@ -76,7 +89,95 @@ const getSkillColor = (skill: string) => {
   return 'text-slate-500 dark:text-slate-400';
 };
 
+function ProjectCard({ project, withReadMore = false }: { project: Project; withReadMore?: boolean }) {
+  const [expanded, setExpanded] = useState(false);
+
+  return (
+    <motion.div
+      layout
+      className="group relative flex flex-col bg-slate-50 dark:bg-slate-900/40 border border-slate-200/60 dark:border-slate-800/60 rounded-2xl overflow-hidden hover:shadow-xl hover:shadow-slate-200/50 dark:hover:shadow-black/50 transition-all duration-500 ease-out h-full"
+    >
+      <div className="relative w-full aspect-video overflow-hidden bg-slate-200 dark:bg-slate-800 shrink-0">
+        <div className="absolute inset-0 opacity-40 dark:opacity-20 bg-[radial-gradient(#cbd5e1_1px,transparent_1px)] dark:bg-[radial-gradient(#334155_1px,transparent_1px)] [background-size:16px_16px]"></div>
+        <img
+          alt={project.title}
+          loading="lazy"
+          decoding="async"
+          className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 group-hover:rotate-1 opacity-90 group-hover:opacity-100"
+          src={project.image}
+        />
+        <div className="absolute inset-0 bg-gradient-to-t sm:bg-gradient-to-r from-slate-900/60 sm:from-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+      </div>
+
+      <div className="flex flex-col grow p-4 sm:p-5 space-y-2 justify-start">
+        <div className="flex items-start justify-between gap-3">
+          <div className="min-w-0 flex-1 space-y-0.5">
+            <h3 className="font-mono text-lg font-semibold text-slate-800 dark:text-slate-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+              {project.title}
+            </h3>
+            {project.subtitle && (
+              <p className="text-[10px] font-mono uppercase tracking-widest text-slate-500 dark:text-slate-400">
+                {project.subtitle}
+              </p>
+            )}
+          </div>
+          <div className="flex items-center gap-2 shrink-0">
+            {project.githubLink && (
+              <a target="_blank" rel="noopener noreferrer" aria-label={`View ${project.title} on GitHub`} href={project.githubLink} className="p-1.5 bg-white dark:bg-slate-800 rounded-full shadow-sm text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-colors">
+                <Github className="w-3.5 h-3.5" />
+              </a>
+            )}
+            {project.link && (
+              <a target="_blank" rel="noopener noreferrer" aria-label={`View ${project.title}`} href={project.link} className="p-1.5 bg-white dark:bg-slate-800 rounded-full shadow-sm text-blue-500 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
+                <ExternalLink className="w-3.5 h-3.5" />
+              </a>
+            )}
+          </div>
+        </div>
+
+        <p className={`text-xs text-slate-600 dark:text-slate-400 leading-relaxed ${withReadMore && !expanded ? 'line-clamp-3' : ''}`}>
+          {project.description}
+        </p>
+        {withReadMore && (
+          <button
+            type="button"
+            onClick={() => setExpanded((prev) => !prev)}
+            className="w-fit text-[11px] font-medium text-blue-600 dark:text-blue-400 hover:underline"
+          >
+            {expanded ? 'Show less' : 'Read more'}
+          </button>
+        )}
+
+        <div className="pt-1.5 flex flex-wrap gap-1.5">
+          {project.tags.map((tag, i) => {
+            const Icon = getSkillIcon(tag) as SvgIcon;
+            return (
+              <span key={i} className="flex items-center gap-1 px-2 py-0.5 text-[9px] uppercase tracking-wider font-mono rounded-md bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400">
+                <Icon className={`w-3 h-3 ${getSkillColor(tag)}`} strokeWidth={1.2} />
+                {tag}
+              </span>
+            );
+          })}
+        </div>
+      </div>
+    </motion.div>
+  );
+}
+
 export default function Projects() {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [isHovered, setIsHovered] = useState(false);
+
+  useEffect(() => {
+    if (isHovered || projects.length <= 1) return;
+    const id = window.setInterval(() => {
+      setActiveIndex((prev) => (prev + 1) % projects.length);
+    }, 10000);
+    return () => window.clearInterval(id);
+  }, [isHovered]);
+
+  const activeProject = projects[activeIndex];
+
   return (
     <section id="projects" className="space-y-4 py-8">
       <div className="mb-6 sm:pl-4">
@@ -101,71 +202,19 @@ export default function Projects() {
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 items-start">
         <div className="grid grid-cols-1 gap-6">
-          {projects.map((project, index) => (
-          <motion.div 
-            key={project.id}
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: index * 0.1 }}
-            className="group relative flex flex-col bg-slate-50 dark:bg-slate-900/40 border border-slate-200/60 dark:border-slate-800/60 rounded-2xl overflow-hidden hover:shadow-xl hover:shadow-slate-200/50 dark:hover:shadow-black/50 transition-all duration-500 ease-out h-full"
-          >
-            <div className="relative w-full aspect-video overflow-hidden bg-slate-200 dark:bg-slate-800 shrink-0">
-              <div className="absolute inset-0 opacity-40 dark:opacity-20 bg-[radial-gradient(#cbd5e1_1px,transparent_1px)] dark:bg-[radial-gradient(#334155_1px,transparent_1px)] [background-size:16px_16px]"></div>
-              <img 
-                alt={project.title} 
-                loading="lazy"
-                decoding="async"
-                className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 group-hover:rotate-1 opacity-90 group-hover:opacity-100" 
-                src={project.image} 
-              />
-              <div className="absolute inset-0 bg-gradient-to-t sm:bg-gradient-to-r from-slate-900/60 sm:from-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-            </div>
-            
-            <div className="flex flex-col grow p-4 sm:p-5 space-y-2 justify-start">
-              <div className="flex items-start justify-between gap-3">
-                <div className="min-w-0 flex-1 space-y-0.5">
-                  <h3 className="font-mono text-lg font-semibold text-slate-800 dark:text-slate-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
-                    {project.title}
-                  </h3>
-                  {project.subtitle && (
-                    <p className="text-[10px] font-mono uppercase tracking-widest text-slate-500 dark:text-slate-400">
-                      {project.subtitle}
-                    </p>
-                  )}
-                </div>
-                <div className="flex items-center gap-2 shrink-0">
-                  {project.githubLink && (
-                    <a target="_blank" rel="noopener noreferrer" aria-label={`View ${project.title} on GitHub`} href={project.githubLink} className="p-1.5 bg-white dark:bg-slate-800 rounded-full shadow-sm text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-colors">
-                      <Github className="w-3.5 h-3.5" />
-                    </a>
-                  )}
-                  {project.link && (
-                    <a target="_blank" rel="noopener noreferrer" aria-label={`View ${project.title}`} href={project.link} className="p-1.5 bg-white dark:bg-slate-800 rounded-full shadow-sm text-blue-500 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
-                      <ExternalLink className="w-3.5 h-3.5" />
-                    </a>
-                  )}
-                </div>
-              </div>
-              
-              <p className="text-xs text-slate-600 dark:text-slate-400 line-clamp-3 leading-relaxed">
-                {project.description}
-              </p>
-              
-              <div className="pt-1.5 flex flex-wrap gap-1.5">
-                {project.tags.map((tag, i) => {
-                  const Icon = getSkillIcon(tag) as SvgIcon;
-                  return (
-                    <span key={i} className="flex items-center gap-1 px-2 py-0.5 text-[9px] uppercase tracking-wider font-mono rounded-md bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400">
-                      <Icon className={`w-3 h-3 ${getSkillColor(tag)}`} strokeWidth={1.2} />
-                      {tag}
-                    </span>
-                  );
-                })}
-              </div>
-            </div>
-          </motion.div>
-          ))}
+          <div onMouseEnter={() => setIsHovered(true)} onMouseLeave={() => setIsHovered(false)}>
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={activeProject.id}
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -12 }}
+                transition={{ duration: 0.45, ease: 'easeInOut' }}
+              >
+                <ProjectCard project={activeProject} />
+              </motion.div>
+            </AnimatePresence>
+          </div>
         </div>
 
         <motion.aside
@@ -207,10 +256,41 @@ export default function Projects() {
         viewport={{ once: true }}
         className="flex justify-center mt-6"
       >
-        <a className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-medium border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-900 transition-colors" href="#projects">
+        <a className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-medium border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-900 transition-colors" href="/projects">
           See all Projects
         </a>
       </motion.div>
+    </section>
+  );
+}
+
+export function ProjectsPage() {
+  return (
+    <section className="w-full py-8">
+      <div className="max-w-5xl mx-auto space-y-6">
+        <div className="flex items-center justify-between gap-4">
+          <div>
+            <h1 className="text-2xl md:text-3xl font-semibold text-slate-900 dark:text-slate-50">
+              All <span className="font-dancing-script font-bold text-emerald-500">Projects</span>
+            </h1>
+            <p className="mt-1 text-[11px] uppercase tracking-widest font-mono text-slate-500 dark:text-slate-400">
+              Complete portfolio showcase
+            </p>
+          </div>
+          <a href="/" className="inline-flex items-center gap-1.5 px-3 py-2 rounded-full text-xs font-medium border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-900 transition-colors">
+            <ArrowLeft className="w-3.5 h-3.5" />
+            Back to Home
+          </a>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {projects.map((project, index) => (
+            <motion.div key={project.id} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: index * 0.08 }}>
+              <ProjectCard project={project} withReadMore />
+            </motion.div>
+          ))}
+        </div>
+      </div>
     </section>
   );
 }

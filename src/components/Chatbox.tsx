@@ -49,7 +49,7 @@ export default function Chatbox() {
                 className="w-10 h-10 rounded-full object-cover border border-slate-200 dark:border-slate-700 shadow-sm"
               />
               <div>
-                <h3 className="text-lg font-semibold text-slate-900 dark:text-slate-100">Chat with Clarence</h3>
+                <h3 className="text-lg font-semibold text-slate-900 dark:text-slate-100">Chat with Clarence 👋</h3>
                 <p className="text-xs text-slate-600 dark:text-slate-300 mt-0.5 flex items-center gap-2">
                   <span className="w-2 h-2 rounded-full bg-emerald-500" />
                   Online now
@@ -141,7 +141,7 @@ export default function Chatbox() {
         aria-label="Open chat with Clarence"
       >
         <MessageSquareText className="w-4 h-4" />
-        <span className="text-sm font-semibold">Chat with Clarence</span>
+        <span className="text-sm font-semibold">Chat with Clarence 👋</span>
       </button>
     </>
   );
