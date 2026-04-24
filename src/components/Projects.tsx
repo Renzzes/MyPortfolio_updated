@@ -28,7 +28,7 @@ const projects: Project[] = [
     title: 'CEJ | My Portfolio',
     subtitle: 'Interactive Personal Portfolio',
     description:
-      'A modern, interactive personal portfolio for Clarence Emmanuel Jamora featuring career timeline, education, featured project work, certifications, testimonials, gallery, and contact — plus an AI-powered "Chat with Clarence" assistant for quick visitor Q&A.',
+      'A modern, interactive personal portfolio for career timeline, education, featured project work, certifications, testimonials, gallery, and contact — plus an AI-powered "Chat with Clarence" assistant for quick visitor Q&A.',
     image: portfolioImage,
     link: 'https://my-portfolio-updated-gold.vercel.app/',
     tags: ['React', 'TypeScript/JavaScript', 'Vite', 'Tailwind CSS', 'Motion', 'Vercel', 'Groq API'],

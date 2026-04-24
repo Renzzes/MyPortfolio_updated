@@ -21,8 +21,8 @@ export default function Hero() {
         className="rounded-2xl border border-slate-200/70 dark:border-slate-800/70 bg-slate-50/70 dark:bg-slate-900/40 backdrop-blur-sm p-4 sm:p-5"
       >
         <div className="flex flex-col sm:flex-row gap-4 sm:gap-5">
-          <div className="shrink-0 mx-auto sm:mx-0">
-            <div className="group relative w-32 h-32 sm:w-40 sm:h-40 rounded-xl overflow-hidden">
+          <div className="w-full shrink-0 flex flex-col items-center sm:w-auto sm:items-start">
+            <div className="group relative w-32 h-32 sm:w-40 sm:h-40 rounded-xl overflow-hidden shrink-0">
               <img
                 src="/myimages/image1.jpg"
                 alt="CEJ image one"
