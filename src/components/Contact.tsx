@@ -32,7 +32,7 @@ export default function Contact() {
           viewport={{ once: true }}
           className="text-2xl sm:text-3xl font-medium tracking-tight text-slate-900 dark:text-slate-50"
         >
-          Wanna <span className="font-dancing-script font-bold text-rose-500">Chat</span>?
+          Up for a <span className="font-dancing-script font-bold text-rose-500">Chat</span>?
         </motion.h2>
         <motion.p 
           initial={{ opacity: 0, y: 20 }}
@@ -41,7 +41,7 @@ export default function Contact() {
           transition={{ delay: 0.1 }}
           className="text-xs sm:text-sm max-w-lg text-slate-500 dark:text-slate-400 font-inter leading-relaxed"
         >
-          Whether you need a full-time engineer, a freelance expert, or just want to talk tech—I'm just a message away.
+          Whether you need a full-time engineer, a freelancer, or just want to talk tech—I'm just a message away; use my social links.
         </motion.p>
       </div>
 
@@ -76,16 +76,6 @@ export default function Contact() {
         viewport={{ once: true }}
         className="flex justify-center"
       >
-        <button 
-          onClick={(e) => {
-            e.preventDefault();
-            window.dispatchEvent(new Event('open-chatbox'));
-          }}
-          className="group inline-flex items-center gap-2 px-6 py-3 bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900 rounded-full text-xs font-semibold hover:bg-slate-800 dark:hover:bg-slate-200 transition-all shadow-lg hover:shadow-xl hover:-translate-y-1 cursor-pointer w-auto"
-        >
-          <span>Connect here</span>
-          <ArrowRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1" />
-        </button>
       </motion.div>
     </section>
   );
