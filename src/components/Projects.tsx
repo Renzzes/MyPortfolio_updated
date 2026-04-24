@@ -25,7 +25,7 @@ type Project = {
 const projects: Project[] = [
   {
     id: 1,
-    title: 'CEJ | Computer Engineer Portfolio',
+    title: 'CEJ | My Portfolio',
     subtitle: 'Interactive Personal Portfolio',
     description:
       'A modern, interactive personal portfolio for Clarence Emmanuel Jamora featuring career timeline, education, featured project work, certifications, testimonials, gallery, and contact — plus an AI-powered "Chat with Clarence" assistant for quick visitor Q&A.',
