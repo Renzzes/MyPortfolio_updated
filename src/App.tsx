@@ -50,6 +50,11 @@ export default function App() {
     return () => window.clearTimeout(splashTimer);
   }, []);
 
+  useEffect(() => {
+    if (!isProjectsPage) return;
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }, [isProjectsPage]);
+
   if (isProjectsPage) {
     return (
       <div className="min-h-screen bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-50 font-sans selection:bg-blue-100 dark:selection:bg-blue-900 px-4 sm:px-6 lg:px-8">
