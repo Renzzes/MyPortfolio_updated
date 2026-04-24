@@ -45,7 +45,7 @@ export default function App() {
     setShowStartupSplash(true);
     const splashTimer = window.setTimeout(() => {
       setShowStartupSplash(false);
-    }, 1200);
+    }, 2200);
 
     return () => window.clearTimeout(splashTimer);
   }, []);
@@ -59,7 +59,7 @@ export default function App() {
     return (
       <div className="min-h-screen bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-50 font-sans selection:bg-blue-100 dark:selection:bg-blue-900 px-4 sm:px-6 lg:px-8">
         {showStartupSplash && (
-          <div className="fixed inset-0 z-[100] flex items-center justify-center bg-white dark:bg-slate-950">
+          <div className="fixed inset-0 z-[100] flex items-center justify-center bg-white">
             <img
               src="/PWA-ICON-192.png"
               alt="CEJ logo"
@@ -81,7 +81,7 @@ export default function App() {
   return (
     <div className="min-h-screen bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-50 font-sans selection:bg-blue-100 dark:selection:bg-blue-900 px-4 sm:px-6 lg:px-8">
       {showStartupSplash && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-white dark:bg-slate-950">
+        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-white">
           <img
             src="/PWA-ICON-192.png"
             alt="CEJ logo"
