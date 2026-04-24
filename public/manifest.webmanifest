@@ -1,0 +1,24 @@
+{
+  "name": "CEJ | Computer Engineer",
+  "short_name": "CEJ Portfolio",
+  "description": "Clarence Emmanuel Jamora portfolio with projects, timeline, and AI chat assistant.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#020617",
+  "theme_color": "#020617",
+  "icons": [
+    {
+      "src": "./WebIcon.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./WebIcon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

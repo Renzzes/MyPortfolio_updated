@@ -7,6 +7,7 @@ import Gallery from './components/Gallery';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import Chatbox from './components/Chatbox';
+import PwaInstallPrompt from './components/PwaInstallPrompt';
 
 export default function App() {
   const isProjectsPage = window.location.pathname.replace(/\/+$/, '') === '/projects';
@@ -19,6 +20,7 @@ export default function App() {
           <ProjectsPage />
         </main>
         <Footer />
+        <PwaInstallPrompt />
         <Chatbox />
       </div>
     );
@@ -36,6 +38,7 @@ export default function App() {
         <Contact />
       </main>
       <Footer />
+      <PwaInstallPrompt />
       <Chatbox />
     </div>
   );
