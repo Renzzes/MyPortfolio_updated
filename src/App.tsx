@@ -12,7 +12,8 @@ import SwUpdatePrompt from './components/SwUpdatePrompt';
 
 export default function App() {
   const [showStartupSplash, setShowStartupSplash] = useState(false);
-  const isProjectsPage = window.location.pathname.replace(/\/+$/, '') === '/projects';
+  const currentPath = window.location.pathname.replace(/\/+$/, '');
+  const isProjectsPage = currentPath.endsWith('/projects');
 
   useEffect(() => {
     const isMobileViewport = window.matchMedia('(max-width: 640px)').matches;
