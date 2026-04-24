@@ -1,52 +1,57 @@
 import { motion } from 'motion/react';
-import { ArrowRight, ExternalLink, Github } from 'lucide-react';
+import type { ComponentType, SVGProps } from 'react';
+import { ExternalLink, Github } from 'lucide-react';
 import { getSkillIcon } from '../utils/icons';
-import portfolioImg from '../../assets/portfolio.png';
 import { BiLogoPlayStore } from 'react-icons/bi';
 import { FaAppStore } from 'react-icons/fa';
 
-import imperialDadeImg from '../../assets/Imperial-Dade-Ecommerce.webp';
+type SvgIcon = ComponentType<SVGProps<SVGSVGElement>>;
 
-const projects = [
+const PlayStoreIcon = BiLogoPlayStore as SvgIcon;
+const AppStoreIcon = FaAppStore as SvgIcon;
+
+const aceImage = `${import.meta.env.BASE_URL}Projects/acemcc.PNG`;
+
+type Project = {
+  id: number;
+  title: string;
+  subtitle?: string;
+  description: string;
+  image: string;
+  link?: string;
+  githubLink?: string;
+  playStoreLink?: string;
+  appStoreLink?: string;
+  tags: string[];
+};
+
+const projects: Project[] = [
   {
     id: 1,
-    title: "Imperial Dade Web & Mobile App",
-    description: "A comprehensive B2B E-Commerce mobile application (iOS & Android) serving cleaning and foodservice organizations across North America. Built with React Native and Redux Thunk for seamless state management, native performance, and offline capabilities.",
-    image: imperialDadeImg,
-    playStoreLink: "https://play.google.com/store/apps/details?id=com.imperialdade.androidapp&hl=en_US",
-    appStoreLink: "https://apps.apple.com/us/app/imperial-dade/id6475366936",
-    link: "https://imperialdade.com",
-    tags: ["React Native", "Redux Thunk", "iOS", "Android", "E-Commerce"]
+    title: 'Ace Medical Center – Cebu',
+    subtitle: 'Progressive Web App',
+    description:
+      'ACE Medical Center – Cebu is a full-featured hospital website: public pages (services, departments, find-a-doctor, HMOs, news, careers, corporate disclosure, contact), a patient portal entry (login/registration), and a protected admin area to manage content (services, doctors, news, careers, corporate docs, hero images, settings). It’s built as an installable PWA so visitors can add it to their home screen.',
+    image: aceImage,
+    tags: ['React', 'TypeScript', 'Vite', 'Tailwind', 'shadcn/ui', 'Express', 'PostgreSQL', 'PWA'],
   },
-  {
-    id: 2,
-    title: "Asort E-Commerce Platform & App",
-    description: "India's first Co-Commerce platform. A full-stack fashion and lifestyle marketplace built on the MERN stack, featuring complex product catalogs, secure checkout flows, and real-time inventory management.",
-    image: "https://i.ytimg.com/vi/HscGu0EH5ts/hqdefault.jpg",
-    link: "https://asort.com/home",
-    playStoreLink: "https://play.google.com/store/apps/details?id=com.asort.asortplus&hl=en_IN",
-    appStoreLink: "https://apps.apple.com/in/app/asort/id1474066670?l=hi",
-    tags: ["React.js", "Node.js", "MongoDB", "REST APIs", "Full Stack"]
-  },
-  {
-    id: 3,
-    title: "Roshan Kr Soni - Portfolio",
-    description: "A modern, high-performance personal portfolio built with React 19, Tailwind CSS v4, and the Motion API. Engineered with a strict focus on web accessibility, fluid scroll animations, and seamless micro-interactions.",
-    image: portfolioImg,
-    link: "https://roshankrsoni.github.io",
-    githubLink: "https://github.com/Roshankrsoni/Roshankrsoni.github.io",
-    tags: ["React.js", "TailwindCSS", "Motion", "Vercel"] // Vercel icon works as a general hosting icon
-  }
 ];
+
 const getSkillColor = (skill: string) => {
   const s = skill.toLowerCase();
   if (s.includes('node')) return 'text-emerald-500';
   if (s.includes('react')) return 'text-[#61DAFB]';
+  if (s.includes('typescript')) return 'text-blue-400';
+  if (s.includes('vite')) return 'text-amber-500';
   if (s.includes('mongo')) return 'text-green-500';
   if (s.includes('redux')) return 'text-purple-500';
   if (s.includes('ios')) return 'text-slate-500 dark:text-slate-200';
   if (s.includes('android')) return 'text-emerald-400';
   if (s.includes('tailwind')) return 'text-cyan-400';
+  if (s.includes('shadcn')) return 'text-slate-700 dark:text-slate-200';
+  if (s.includes('express')) return 'text-indigo-400';
+  if (s.includes('postgres')) return 'text-sky-500';
+  if (s.includes('pwa')) return 'text-violet-500';
   if (s.includes('motion')) return 'text-pink-500';
   if (s.includes('full stack')) return 'text-fuchsia-500';
   if (s.includes('api')) return 'text-indigo-400';
@@ -100,28 +105,37 @@ export default function Projects() {
             
             <div className="flex flex-col grow p-4 sm:p-5 space-y-2 justify-start">
               <div className="flex items-start justify-between gap-3">
-                <h3 className="font-mono text-lg font-semibold text-slate-800 dark:text-slate-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
-                  {project.title}
-                </h3>
-                <div className="flex items-center gap-2">
+                <div className="min-w-0 flex-1 space-y-0.5">
+                  <h3 className="font-mono text-lg font-semibold text-slate-800 dark:text-slate-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+                    {project.title}
+                  </h3>
+                  {project.subtitle && (
+                    <p className="text-[10px] font-mono uppercase tracking-widest text-slate-500 dark:text-slate-400">
+                      {project.subtitle}
+                    </p>
+                  )}
+                </div>
+                <div className="flex items-center gap-2 shrink-0">
                   {project.playStoreLink && (
-                    <a target="_blank" aria-label={`View ${project.title} on Play Store`} href={project.playStoreLink} className="p-1.5 bg-white dark:bg-slate-800 rounded-full shadow-sm text-emerald-500 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors shrink-0">
-                      <BiLogoPlayStore className="w-3.5 h-3.5" />
+                    <a target="_blank" rel="noopener noreferrer" aria-label={`View ${project.title} on Play Store`} href={project.playStoreLink} className="p-1.5 bg-white dark:bg-slate-800 rounded-full shadow-sm text-emerald-500 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">
+                      <PlayStoreIcon className="w-3.5 h-3.5" />
                     </a>
                   )}
                   {project.appStoreLink && (
-                    <a target="_blank" aria-label={`View ${project.title} on App Store`} href={project.appStoreLink} className="p-1.5 bg-white dark:bg-slate-800 rounded-full shadow-sm text-blue-500 hover:text-blue-600 dark:hover:text-blue-400 transition-colors shrink-0">
-                      <FaAppStore className="w-3.5 h-3.5" />
+                    <a target="_blank" rel="noopener noreferrer" aria-label={`View ${project.title} on App Store`} href={project.appStoreLink} className="p-1.5 bg-white dark:bg-slate-800 rounded-full shadow-sm text-blue-500 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
+                      <AppStoreIcon className="w-3.5 h-3.5" />
                     </a>
                   )}
                   {project.githubLink && (
-                    <a target="_blank" aria-label={`View ${project.title} on GitHub`} href={project.githubLink} className="p-1.5 bg-white dark:bg-slate-800 rounded-full shadow-sm text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-colors shrink-0">
+                    <a target="_blank" rel="noopener noreferrer" aria-label={`View ${project.title} on GitHub`} href={project.githubLink} className="p-1.5 bg-white dark:bg-slate-800 rounded-full shadow-sm text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-colors">
                       <Github className="w-3.5 h-3.5" />
                     </a>
                   )}
-                  <a target="_blank" aria-label={`View ${project.title}`} href={project.link} className="p-1.5 bg-white dark:bg-slate-800 rounded-full shadow-sm text-blue-500 hover:text-blue-600 dark:hover:text-blue-400 transition-colors shrink-0">
-                    <ExternalLink className="w-3.5 h-3.5" />
-                  </a>
+                  {project.link && (
+                    <a target="_blank" rel="noopener noreferrer" aria-label={`View ${project.title}`} href={project.link} className="p-1.5 bg-white dark:bg-slate-800 rounded-full shadow-sm text-blue-500 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
+                      <ExternalLink className="w-3.5 h-3.5" />
+                    </a>
+                  )}
                 </div>
               </div>
               
@@ -131,7 +145,7 @@ export default function Projects() {
               
               <div className="pt-1.5 flex flex-wrap gap-1.5">
                 {project.tags.map((tag, i) => {
-                  const Icon = getSkillIcon(tag);
+                  const Icon = getSkillIcon(tag) as SvgIcon;
                   return (
                     <span key={i} className="flex items-center gap-1 px-2 py-0.5 text-[9px] uppercase tracking-wider font-mono rounded-md bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400">
                       <Icon className={`w-3 h-3 ${getSkillColor(tag)}`} strokeWidth={1.2} />

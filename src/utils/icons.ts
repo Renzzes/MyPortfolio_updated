@@ -2,7 +2,7 @@ import {
   TbBrandNodejs, TbBrandTypescript, TbBrandJavascript, TbBrandTailwind, 
   TbBrandReact, TbDatabase, TbBrandNextjs, TbApi, TbBrandFramer, 
   TbBrandMysql, TbBrandVercel, TbPlugConnected, TbBrandAws, 
-  TbBrandMongodb, TbPalette, TbCode
+  TbBrandMongodb, TbPalette, TbCode, TbBrandVite
 } from 'react-icons/tb';
 
 export const getSkillIcon = (skill: string) => {
@@ -11,6 +11,7 @@ export const getSkillIcon = (skill: string) => {
   if (s.includes('typescript')) return TbBrandTypescript;
   if (s.includes('javascript')) return TbBrandJavascript;
   if (s.includes('tailwind')) return TbBrandTailwind;
+  if (s.includes('vite')) return TbBrandVite;
   if (s.includes('react')) return TbBrandReact;
   if (s.includes('next')) return TbBrandNextjs;
   if (s.includes('express')) return TbApi;
