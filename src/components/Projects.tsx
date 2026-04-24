@@ -36,7 +36,7 @@ const projects: Project[] = [
   {
     id: 2,
     title: 'Ace Medical Center – Cebu',
-    subtitle: 'Progressive Web App',
+    subtitle: 'Progressive Web App - full stack',
     description:
       'ACE Medical Center – Cebu is a full-featured hospital website: public pages (services, departments, find-a-doctor, HMOs, news, careers, corporate disclosure, contact), a patient portal entry (login/registration), and a protected admin area to manage content (services, doctors, news, careers, corporate docs, hero images, settings). It’s built as an installable PWA so visitors can add it to their home screen.',
     image: aceImage,
