@@ -2,13 +2,8 @@ import { motion } from 'motion/react';
 import type { ComponentType, SVGProps } from 'react';
 import { ExternalLink, Github } from 'lucide-react';
 import { getSkillIcon } from '../utils/icons';
-import { BiLogoPlayStore } from 'react-icons/bi';
-import { FaAppStore } from 'react-icons/fa';
 
 type SvgIcon = ComponentType<SVGProps<SVGSVGElement>>;
-
-const PlayStoreIcon = BiLogoPlayStore as SvgIcon;
-const AppStoreIcon = FaAppStore as SvgIcon;
 
 const aceImage = `${import.meta.env.BASE_URL}Projects/acemcc.PNG`;
 
@@ -37,20 +32,43 @@ const projects: Project[] = [
   },
 ];
 
+const techStack = {
+  frontend: ['JavaScript', 'TypeScript', 'React', 'Next.js', 'Vue.js', 'Tailwind CSS', 'SCSS', 'Styled Components', 'Vite', 'Webpack', 'ESLint', 'Prettier'],
+  backend: ['Node.js', 'Python', 'Java', 'Express.js', 'NestJS', 'FastAPI', 'PostgreSQL', 'MySQL', 'OAuth', 'JWT'],
+  tools: ['Git', 'GitHub', 'Discord', 'Teams'],
+};
+
 const getSkillColor = (skill: string) => {
   const s = skill.toLowerCase();
   if (s.includes('node')) return 'text-emerald-500';
   if (s.includes('react')) return 'text-[#61DAFB]';
   if (s.includes('typescript')) return 'text-blue-400';
+  if (s.includes('javascript')) return 'text-yellow-400';
+  if (s.includes('next')) return 'text-slate-700 dark:text-slate-100';
+  if (s.includes('vue')) return 'text-emerald-400';
   if (s.includes('vite')) return 'text-amber-500';
+  if (s.includes('webpack')) return 'text-sky-400';
+  if (s.includes('eslint')) return 'text-violet-500';
+  if (s.includes('prettier')) return 'text-pink-500';
+  if (s.includes('scss') || s.includes('styled')) return 'text-fuchsia-500';
   if (s.includes('mongo')) return 'text-green-500';
   if (s.includes('redux')) return 'text-purple-500';
   if (s.includes('ios')) return 'text-slate-500 dark:text-slate-200';
   if (s.includes('android')) return 'text-emerald-400';
   if (s.includes('tailwind')) return 'text-cyan-400';
   if (s.includes('shadcn')) return 'text-slate-700 dark:text-slate-200';
+  if (s.includes('python')) return 'text-yellow-500';
+  if (s.includes('java')) return 'text-orange-500';
   if (s.includes('express')) return 'text-indigo-400';
+  if (s.includes('nest')) return 'text-rose-500';
+  if (s.includes('fastapi')) return 'text-teal-500';
   if (s.includes('postgres')) return 'text-sky-500';
+  if (s.includes('mysql')) return 'text-blue-500';
+  if (s.includes('oauth') || s.includes('jwt')) return 'text-indigo-500';
+  if (s.includes('git')) return 'text-orange-500';
+  if (s.includes('github')) return 'text-slate-700 dark:text-slate-200';
+  if (s.includes('discord')) return 'text-indigo-400';
+  if (s.includes('teams')) return 'text-purple-500';
   if (s.includes('pwa')) return 'text-violet-500';
   if (s.includes('motion')) return 'text-pink-500';
   if (s.includes('full stack')) return 'text-fuchsia-500';
@@ -81,8 +99,9 @@ export default function Projects() {
         </motion.p>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {projects.map((project, index) => (
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 items-start">
+        <div className="grid grid-cols-1 gap-6">
+          {projects.map((project, index) => (
           <motion.div 
             key={project.id}
             initial={{ opacity: 0, y: 20 }}
@@ -116,16 +135,6 @@ export default function Projects() {
                   )}
                 </div>
                 <div className="flex items-center gap-2 shrink-0">
-                  {project.playStoreLink && (
-                    <a target="_blank" rel="noopener noreferrer" aria-label={`View ${project.title} on Play Store`} href={project.playStoreLink} className="p-1.5 bg-white dark:bg-slate-800 rounded-full shadow-sm text-emerald-500 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">
-                      <PlayStoreIcon className="w-3.5 h-3.5" />
-                    </a>
-                  )}
-                  {project.appStoreLink && (
-                    <a target="_blank" rel="noopener noreferrer" aria-label={`View ${project.title} on App Store`} href={project.appStoreLink} className="p-1.5 bg-white dark:bg-slate-800 rounded-full shadow-sm text-blue-500 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
-                      <AppStoreIcon className="w-3.5 h-3.5" />
-                    </a>
-                  )}
                   {project.githubLink && (
                     <a target="_blank" rel="noopener noreferrer" aria-label={`View ${project.title} on GitHub`} href={project.githubLink} className="p-1.5 bg-white dark:bg-slate-800 rounded-full shadow-sm text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-colors">
                       <Github className="w-3.5 h-3.5" />
@@ -156,7 +165,40 @@ export default function Projects() {
               </div>
             </div>
           </motion.div>
-        ))}
+          ))}
+        </div>
+
+        <motion.aside
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ delay: 0.1 }}
+          className="space-y-4 lg:pt-1"
+        >
+          <div>
+            <h3 className="font-mono text-lg font-semibold text-slate-800 dark:text-slate-100">Tech Stack</h3>
+            <p className="text-[10px] mt-1 font-mono uppercase tracking-widest text-slate-500 dark:text-slate-400">Frontend, backend, and developer tools</p>
+          </div>
+
+          {Object.entries(techStack).map(([group, stack]) => (
+            <div key={group} className="space-y-2">
+              <h4 className="text-[10px] font-mono uppercase tracking-widest text-slate-500 dark:text-slate-400">
+                {group === 'tools' ? 'Developer Tools' : group}
+              </h4>
+              <div className="flex flex-wrap gap-1.5">
+                {stack.map((tech) => {
+                  const Icon = getSkillIcon(tech) as SvgIcon;
+                  return (
+                    <span key={tech} className="flex items-center gap-1 px-2 py-0.5 text-[9px] uppercase tracking-wider font-mono rounded-md bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400">
+                      <Icon className={`w-3 h-3 ${getSkillColor(tech)}`} strokeWidth={1.2} />
+                      {tech}
+                    </span>
+                  );
+                })}
+              </div>
+            </div>
+          ))}
+        </motion.aside>
       </div>
       
       <motion.div 
