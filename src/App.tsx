@@ -8,7 +8,6 @@ import Gallery from './components/Gallery';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import Chatbox from './components/Chatbox';
-import PwaInstallPrompt from './components/PwaInstallPrompt';
 import SwUpdatePrompt from './components/SwUpdatePrompt';
 
 export default function App() {
@@ -47,7 +46,6 @@ export default function App() {
           <ProjectsPage />
         </main>
         <Footer />
-        <PwaInstallPrompt />
         <SwUpdatePrompt />
         <Chatbox />
       </div>
@@ -75,7 +73,6 @@ export default function App() {
         <Contact />
       </main>
       <Footer />
-      <PwaInstallPrompt />
       <SwUpdatePrompt />
       <Chatbox />
     </div>

@@ -2,6 +2,11 @@ import { motion, AnimatePresence } from 'motion/react';
 import { Github, Moon, Sun, Download, Menu, X } from 'lucide-react';
 import { useState, useEffect } from 'react';
 
+type BeforeInstallPromptEvent = Event & {
+  prompt: () => Promise<void>;
+  userChoice: Promise<{ outcome: 'accepted' | 'dismissed'; platform: string }>;
+};
+
 const titles = [
   "Network Engineer",
   "AI Integration Specialist",
@@ -16,6 +21,8 @@ const RESUME_URL = `${import.meta.env.BASE_URL}Docs/Resume-ClarenceJamora.pdf`;
 export default function Navbar() {
   const [titleIndex, setTitleIndex] = useState(0);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [deferredPrompt, setDeferredPrompt] = useState<BeforeInstallPromptEvent | null>(null);
+  const [isStandalone, setIsStandalone] = useState(false);
   const [isDark, setIsDark] = useState(() => {
     if (typeof window !== 'undefined') {
       return localStorage.getItem('theme') !== 'light';
@@ -39,6 +46,55 @@ export default function Navbar() {
       localStorage.setItem('theme', 'light');
     }
   }, [isDark]);
+
+  useEffect(() => {
+    const standaloneMatch = window.matchMedia('(display-mode: standalone)').matches;
+    const iosStandalone = typeof navigator !== 'undefined' && 'standalone' in navigator
+      ? Boolean((navigator as Navigator & { standalone?: boolean }).standalone)
+      : false;
+    setIsStandalone(standaloneMatch || iosStandalone);
+
+    const onBeforeInstallPrompt = (event: Event) => {
+      event.preventDefault();
+      setDeferredPrompt(event as BeforeInstallPromptEvent);
+    };
+
+    const onInstalled = () => {
+      setDeferredPrompt(null);
+      setIsStandalone(true);
+      setIsMenuOpen(false);
+    };
+
+    window.addEventListener('beforeinstallprompt', onBeforeInstallPrompt);
+    window.addEventListener('appinstalled', onInstalled);
+
+    return () => {
+      window.removeEventListener('beforeinstallprompt', onBeforeInstallPrompt);
+      window.removeEventListener('appinstalled', onInstalled);
+    };
+  }, []);
+
+  const onInstallAppClick = async () => {
+    if (isStandalone) return;
+
+    if (deferredPrompt) {
+      await deferredPrompt.prompt();
+      const result = await deferredPrompt.userChoice;
+      if (result.outcome === 'accepted') {
+        setIsMenuOpen(false);
+      }
+      setDeferredPrompt(null);
+      return;
+    }
+
+    const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+    if (isIOS) {
+      window.alert('To install this app on iPhone, tap Share then "Add to Home Screen".');
+      return;
+    }
+
+    window.alert('Install is not available right now in this browser.');
+  };
 
   return (
     <motion.div 
@@ -128,6 +184,15 @@ export default function Navbar() {
               transition={{ delay: navItems.length * 0.05 + 0.1 }}
               className="px-2 mt-2"
             >
+              <button
+                type="button"
+                onClick={() => void onInstallAppClick()}
+                className="mb-2 w-full flex items-center justify-center gap-2 px-4 py-3 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 rounded-xl text-sm font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
+                disabled={isStandalone}
+              >
+                <Download className="w-4 h-4" />
+                <span>{isStandalone ? 'App Installed' : 'Install App'}</span>
+              </button>
               <a
                 href={RESUME_URL}
                 target="_blank"
