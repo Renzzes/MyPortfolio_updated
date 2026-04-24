@@ -12,9 +12,28 @@ import SwUpdatePrompt from './components/SwUpdatePrompt';
 
 export default function App() {
   const [showStartupSplash, setShowStartupSplash] = useState(false);
-  const currentPath = window.location.pathname.replace(/\/+$/, '');
-  const currentHash = window.location.hash.replace('#', '');
-  const isProjectsPage = currentPath.endsWith('/projects') || currentHash === 'projects';
+  const [routeState, setRouteState] = useState(() => ({
+    path: window.location.pathname.replace(/\/+$/, ''),
+    hash: window.location.hash.replace('#', ''),
+  }));
+  const isProjectsPage = routeState.path.endsWith('/projects') || routeState.hash === 'all-projects';
+
+  useEffect(() => {
+    const syncRouteState = () => {
+      setRouteState({
+        path: window.location.pathname.replace(/\/+$/, ''),
+        hash: window.location.hash.replace('#', ''),
+      });
+    };
+
+    window.addEventListener('hashchange', syncRouteState);
+    window.addEventListener('popstate', syncRouteState);
+
+    return () => {
+      window.removeEventListener('hashchange', syncRouteState);
+      window.removeEventListener('popstate', syncRouteState);
+    };
+  }, []);
 
   useEffect(() => {
     const isMobileViewport = window.matchMedia('(max-width: 640px)').matches;

@@ -8,7 +8,7 @@ type SvgIcon = ComponentType<SVGProps<SVGSVGElement>>;
 
 const aceImage = `${import.meta.env.BASE_URL}Projects/acemcc.PNG`;
 const portfolioImage = `${import.meta.env.BASE_URL}Projects/portfolio.PNG`;
-const projectsPath = `${import.meta.env.BASE_URL}#projects`;
+const projectsPath = `${import.meta.env.BASE_URL}#all-projects`;
 const homePath = import.meta.env.BASE_URL;
 
 type Project = {
