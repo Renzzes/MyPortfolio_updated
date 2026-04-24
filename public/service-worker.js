@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cej-portfolio-v3';
+const CACHE_NAME = 'cej-portfolio-v4';
 const APP_SHELL = [
   '/',
   '/index.html',
@@ -14,7 +14,6 @@ self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => cache.addAll(APP_SHELL))
   );
-  self.skipWaiting();
 });
 
 self.addEventListener('activate', (event) => {
@@ -34,11 +33,30 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
 
+  // Always prefer fresh HTML/documents so deployment updates appear quickly.
+  if (event.request.mode === 'navigate') {
+    event.respondWith(
+      fetch(event.request)
+        .then((response) => {
+          const responseToCache = response.clone();
+          caches.open(CACHE_NAME).then((cache) => {
+            cache.put(event.request, responseToCache);
+            cache.put('/index.html', response.clone());
+          });
+          return response;
+        })
+        .catch(async () => {
+          const cachedPage = await caches.match(event.request);
+          if (cachedPage) return cachedPage;
+          return caches.match('/index.html');
+        })
+    );
+    return;
+  }
+
   event.respondWith(
     caches.match(event.request).then((cached) => {
-      if (cached) return cached;
-
-      return fetch(event.request)
+      const networkFetch = fetch(event.request)
         .then((response) => {
           if (!response || response.status !== 200 || response.type !== 'basic') {
             return response;
@@ -50,7 +68,21 @@ self.addEventListener('fetch', (event) => {
           });
           return response;
         })
-        .catch(() => caches.match('/index.html'));
+        .catch(() => cached);
+
+      // For static assets, return cache immediately but refresh in background.
+      if (cached) {
+        event.waitUntil(networkFetch);
+        return cached;
+      }
+
+      return networkFetch.catch(() => caches.match('/index.html'));
     })
   );
+});
+
+self.addEventListener('message', (event) => {
+  if (event.data?.type === 'SKIP_WAITING') {
+    self.skipWaiting();
+  }
 });

@@ -39,7 +39,28 @@ createRoot(document.getElementById('root')!).render(
 if (import.meta.env.PROD && 'serviceWorker' in navigator) {
   window.addEventListener('load', () => {
     const swUrl = `${import.meta.env.BASE_URL}service-worker.js`;
-    navigator.serviceWorker.register(swUrl).catch((error) => {
+    navigator.serviceWorker.register(swUrl).then((registration) => {
+      const notifyUpdateAvailable = () => {
+        window.dispatchEvent(new CustomEvent('sw-update-available', {
+          detail: { registration },
+        }));
+      };
+
+      if (registration.waiting) {
+        notifyUpdateAvailable();
+      }
+
+      registration.addEventListener('updatefound', () => {
+        const newWorker = registration.installing;
+        if (!newWorker) return;
+
+        newWorker.addEventListener('statechange', () => {
+          if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
+            notifyUpdateAvailable();
+          }
+        });
+      });
+    }).catch((error) => {
       console.error('Service worker registration failed:', error);
     });
   });
