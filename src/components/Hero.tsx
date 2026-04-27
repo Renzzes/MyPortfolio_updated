@@ -102,18 +102,18 @@ export default function Hero() {
           </div>
 
           <div className="flex-1 min-w-0">
-            <div className="flex items-center gap-1.5">
+            <div className="flex items-center justify-center sm:justify-start gap-1.5">
               <h1 className="text-xl sm:text-2xl font-semibold tracking-tight text-slate-900 dark:text-slate-50">
                 CEJ
               </h1>
               <BadgeCheck className="w-4 h-4 text-blue-500" />
             </div>
-            <p className="mt-1 text-xs sm:text-sm text-slate-600 dark:text-slate-400 flex items-center gap-1.5">
+            <p className="mt-1 text-xs sm:text-sm text-slate-600 dark:text-slate-400 flex items-center justify-center sm:justify-start gap-1.5">
               <MapPin className="w-3.5 h-3.5" />
               Cebu, Philippines
             </p>
 
-            <p className="mt-3 text-sm sm:text-base text-slate-800 dark:text-slate-200 font-medium">
+            <p className="mt-3 text-sm sm:text-base text-slate-800 dark:text-slate-200 font-medium text-center sm:text-left">
               IT Support Engineer | Web Developer
             </p>
 
