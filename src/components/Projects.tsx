@@ -8,6 +8,8 @@ type SvgIcon = ComponentType<SVGProps<SVGSVGElement>>;
 
 const aceImage = `${import.meta.env.BASE_URL}Projects/acemcc.PNG`;
 const portfolioImage = `${import.meta.env.BASE_URL}Projects/portfolio.PNG`;
+const patientPortalImage = `${import.meta.env.BASE_URL}Projects/acePatientPortal/Patient_Portal.png`;
+const queueImage = `${import.meta.env.BASE_URL}Projects/queue/display.png`;
 const projectsPath = `${import.meta.env.BASE_URL}#all-projects`;
 const homePath = import.meta.env.BASE_URL;
 
@@ -44,6 +46,28 @@ const projects: Project[] = [
     image: aceImage,
     link: 'https://acemcctovercel.vercel.app/',
     tags: ['React', 'TypeScript', 'Vite', 'Tailwind', 'shadcn/ui', 'Express', 'PostgreSQL', 'PWA'],
+  },
+  {
+    id: 3,
+    title: 'ACE Results Portal — Cebu',
+    subtitle: 'Patient & Physician Portal - full stack',
+    description:
+      'Full-stack patient results portal for a working medical centre: document-level access-code unlocking, print-ready stamped PDFs, appointment booking and cancellation, and role-gated staff, physician and admin dashboards. React + Vite + shadcn/ui on an Express API over SQL Server, with an OpenAPI spec generating the typed client, a read-only HIS integration, and a custom desktop release manager for build, deploy and rollback. 122 documented endpoints, 84 test suites.',
+    image: patientPortalImage,
+    link: 'https://results.acemedicalcentercebu.com/',
+    githubLink: 'https://github.com/Renzzes/ACE_ResultsPortal',
+    tags: ['React', 'TypeScript', 'Vite', 'Tailwind', 'shadcn/ui', 'Node.js', 'Express', 'SQL Server', 'OpenAPI', 'PWA'],
+  },
+  {
+    id: 4,
+    title: 'Ace Medical Center – Cebu — Queue Management System',
+    subtitle: 'Real-time kiosk system - full stack',
+    description:
+      'ACE Medical Center – Cebu Queue System is a hospital queuing platform with four coordinated screens: a live display board with voice announcements, a patient ticket kiosk with priority and regular lanes, a teller workstation for calling, recalling and holding numbers, and a passcode-gated admin console. All stations share one queue in MySQL, where every action runs inside a transaction so two tellers pressing NEXT at once can never lose a ticket, and each screen applies changes optimistically for instant feedback. If the network drops, a station keeps working on its own local copy and reconciles on reconnect. It\'s deployed on Vercel and built from a 1920×1080 kiosk baseline that scales cleanly to 4K TVs and phones.',
+    image: queueImage,
+    link: 'https://ace-queue.vercel.app/#/kiosk',
+    githubLink: 'https://github.com/Renzzes/ace-queue',
+    tags: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'Node.js', 'Vercel', 'Serverless', 'MySQL / TiDB Cloud'],
   },
 ];
 
